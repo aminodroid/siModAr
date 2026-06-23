@@ -1,0 +1,6 @@
+{
+  "name": "siModArO V.1",
+  "description": "Sistem Aplikasi Modul Ajar Otomatis SMAN 1 Amonggedo Berbasis Kurikulum Nasional (Sampul, CP Elemen, Alokasi Waktu, Prota, Promes, KKTP, Modul Ajar Deep Learning & SOLO)",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

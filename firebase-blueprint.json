@@ -1,0 +1,77 @@
+{
+  "entities": {
+    "DrafPerangkat": {
+      "title": "DrafPerangkat",
+      "description": "Model data draf administrasi ajar guru SMAN 1 Amonggedo Kurikulum Nasional",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "tanggalDibuat": { "type": "string" },
+        "identitas": { "type": "object" },
+        "elemenCP": { "type": "array" },
+        "tujuanPembelajaran": { "type": "array" },
+        "alokasiWaktu": { "type": "object" },
+        "protaList": { "type": "array" },
+        "promesList": { "type": "array" },
+        "kktpList": { "type": "array" },
+        "modulAjarList": { "type": "array" },
+        "documentPanduanList": { "type": "array" },
+        "lastUpdated": { "type": "string" },
+        "updatedBy": { "type": "string" },
+        "createdBy": { "type": "string" }
+      },
+      "required": ["id", "identitas"]
+    },
+    "TeacherSession": {
+      "title": "TeacherSession",
+      "description": "Sesi aktif dan pencapaian progress pengerjaan administrasi ajar guru",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" },
+        "namaGuru": { "type": "string" },
+        "nip": { "type": "string" },
+        "lastActive": { "type": "string" },
+        "mataPelajaran": { "type": "string" },
+        "fase": { "type": "string" },
+        "kelas": { "type": "string" },
+        "progressPct": { "type": "integer" },
+        "stepsCompleted": { "type": "array" },
+        "activeDraftId": { "type": "string" },
+        "online": { "type": "boolean" }
+      },
+      "required": ["email", "namaGuru"]
+    },
+    "SchoolSetting": {
+      "title": "SchoolSetting",
+      "description": "Konfigurasi instansi sekolah pusat SMAN 1 Amonggedo (misalnya Kalender Akademik / Kaldik)",
+      "type": "object",
+      "properties": {
+        "jamPerMinggu": { "type": "integer" },
+        "bulanGanjil": { "type": "array" },
+        "bulanGenap": { "type": "array" },
+        "kegiatanGanjil": { "type": "array" },
+        "kegiatanGenap": { "type": "array" },
+        "jamCadanganGanjil": { "type": "integer" },
+        "jamCadanganGenap": { "type": "integer" },
+        "dateOverrides": { "type": "array" },
+        "lastUpdated": { "type": "string" },
+        "updatedBy": { "type": "string" }
+      },
+      "required": ["jamPerMinggu", "bulanGanjil", "bulanGenap"]
+    }
+  },
+  "firestore": {
+    "shared_drafts/{draftId}": {
+      "schema": "DrafPerangkat",
+      "description": "Koleksi draf modul & administrasi kurikulum guru yang dapat diduplikasi pendidik seasal"
+    },
+    "teacher_sessions/{emailKey}": {
+      "schema": "TeacherSession",
+      "description": "Log keaktifan real-time guru SMAN 1 Amonggedo"
+    },
+    "school_settings/{settingId}": {
+      "schema": "SchoolSetting",
+      "description": "Konfigurasi bersama seperti Kalender Akademik (Kaldik) yang disahkan sekolah"
+    }
+  }
+}

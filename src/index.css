@@ -1,0 +1,8 @@
+@import "tailwindcss";
+
+@media print {
+  @page {
+    /* Margin penjilidan: kiri 3cm (atau 2.5cm), atas/bawah/kanan standar 1.5cm/2cm */
+    margin: 1.5cm 1.5cm 1.5cm 2.5cm !important;
+  }
+}

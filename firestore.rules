@@ -1,0 +1,72 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions for auth state
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isEmailVerified() {
+      return isSignedIn() && (request.auth.token.email_verified == true || request.auth.token.email != null);
+    }
+
+    // Entity structure validation helpers
+    function isValidDraf(data) {
+      return data.id is string 
+        && data.id.size() <= 128
+        && data.identitas is map
+        && data.identitas.namaGuru is string
+        && data.identitas.namaGuru.size() <= 200
+        && data.identitas.mataPelajaran is string
+        && data.identitas.mataPelajaran.size() <= 200;
+    }
+
+    function isValidTeacherSession(data) {
+      return data.email is string
+        && data.email.size() <= 150
+        && data.namaGuru is string
+        && data.namaGuru.size() <= 200;
+    }
+
+    function isValidSchoolSetting(data) {
+      return data.bulanGanjil is list
+        && data.bulanGenap is list;
+    }
+
+    // 1. Shared drafts collection rules
+    match /shared_drafts/{draftId} {
+      allow get: if isSignedIn();
+      allow list: if isSignedIn();
+      allow create: if isSignedIn() 
+        && isValidDraf(request.resource.data);
+      allow update: if isSignedIn() 
+        && isValidDraf(request.resource.data)
+        && request.resource.data.id == resource.data.id;
+      allow delete: if isSignedIn();
+    }
+
+    // 2. Teacher sessions collection rules
+    match /teacher_sessions/{emailKey} {
+      allow get: if isSignedIn();
+      allow list: if isSignedIn();
+      allow create, update: if isSignedIn() 
+        && isValidTeacherSession(request.resource.data);
+      allow delete: if isSignedIn();
+    }
+
+    // 3. School settings collection rules (e.g. Kalender Akademik/Kaldik)
+    match /school_settings/{settingId} {
+      allow get: if isSignedIn();
+      allow list: if isSignedIn();
+      allow create, update: if isSignedIn() 
+        && isValidSchoolSetting(request.resource.data);
+      allow delete: if isSignedIn();
+    }
+  }
+}
